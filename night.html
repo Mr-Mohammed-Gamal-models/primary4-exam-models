@@ -45,8 +45,8 @@ body{background:linear-gradient(180deg,#e6f2ff 0%,#f3ecff 100%);background-attac
 .qtext{flex:1;font-size:19px}
 .en{font-family:"Trebuchet MS",Arial,sans-serif;direction:ltr;text-align:left;unicode-bidi:isolate;display:block;font-weight:bold}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
-.opt{display:flex;gap:8px;align-items:center;border:3px solid #444;border-radius:12px;background:#f4f7ff;
- cursor:pointer;font-size:18px;font-weight:bold;color:#000;text-align:left;padding:9px 10px;font-family:inherit}
+.opt{display:flex;gap:8px;align-items:center;width:100%;border:3px solid #444;border-radius:12px;background:#f4f7ff;
+ cursor:pointer;font-size:18px;font-weight:bold;color:#000;text-align:left;padding:9px 10px;font-family:inherit;-webkit-appearance:none}
 .opt .k{color:#173f87;min-width:16px}
 .opt .en{flex:1;display:inline}
 .opt.pick{border-color:#7a4fd6;background:#efe6ff}
@@ -147,7 +147,7 @@ var DATA={}, SECMAP={};
 
 SECS.forEach(function(sec,si){
   var wrap=document.createElement('div'); wrap.className='sec'; wrap.id='sec-'+sec.id;
-  var h='<h3 class="'+CLS[si%6]+'"><span>'+(sec.num?sec.num+'. ':'')+esc(sec.name)+'</span><small>'+esc(sec.ar||'')+'</small></h3>';
+  var h='<h3 class="'+CLS[si%6]+'"><span dir="ltr" style="unicode-bidi:isolate;text-align:left">'+(sec.num?sec.num+'. ':'')+esc(sec.name)+'</span><small>'+esc(sec.ar||'')+'</small></h3>';
   var inner='';
   sec.items.forEach(function(it,idx){ inner+=itemHTML(sec,it,idx); });
   wrap.innerHTML=h+inner;
@@ -160,7 +160,7 @@ function itemHTML(sec,it,idx){
   if(sec.type==='mcq'){
     TOTAL++; ITEMS.push({qid:id,kind:'mcq',label:label,no:n,a:it.a}); DATA[id]={o:it.o,a:it.a,why:it.why};
     h+='<div class="q" id="q-'+id+'"><div class="qh"><span class="qn">'+n+'</span><div class="qtext"><span class="en">'+esc(it.q)+'</span></div></div><div class="opts">';
-    it.o.forEach(function(o,k){ h+='<div class="opt" data-q="'+id+'" data-k="'+k+'"><span class="k">'+'abcd'[k]+'</span><span class="en">'+esc(o)+'</span></div>'; });
+    it.o.forEach(function(o,k){ h+='<button type="button" class="opt" data-q="'+id+'" data-k="'+k+'"><span class="k">'+'abcd'[k]+'</span><span class="en">'+esc(o)+'</span></button>'; });
     h+='</div><div class="fb" id="fb-'+id+'"></div></div>';
   } else if(sec.type==='gap'){
     var parts=String(it.text).split(/___(\d+)___/); var html='';
@@ -178,7 +178,7 @@ function itemHTML(sec,it,idx){
     (it.mcq||[]).forEach(function(m,mi){
       var qid=id+'-m'+mi; TOTAL++; ITEMS.push({qid:qid,kind:'mcq',label:label,no:n,sub:'abcde'[mi],a:m.a}); DATA[qid]={o:m.o,a:m.a,why:m.why};
       h+='<div class="qh" style="margin-top:10px"><span class="qn">'+'abcde'[mi]+'</span><div class="qtext"><span class="en">'+esc(m.q)+'</span></div></div><div class="opts">';
-      m.o.forEach(function(o,k){ h+='<div class="opt" data-q="'+qid+'" data-k="'+k+'"><span class="k">'+'abcd'[k]+'</span><span class="en">'+esc(o)+'</span></div>'; });
+      m.o.forEach(function(o,k){ h+='<button type="button" class="opt" data-q="'+qid+'" data-k="'+k+'"><span class="k">'+'abcd'[k]+'</span><span class="en">'+esc(o)+'</span></button>'; });
       h+='</div><div class="fb" id="fb-'+qid+'"></div>';
     });
     (it.open||[]).forEach(function(o,oi){
