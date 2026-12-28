@@ -57,7 +57,8 @@ body{background:linear-gradient(180deg,#e6f2ff 0%,#f3ecff 100%);background-attac
 .passage .en{line-height:1.7}
 .gapbox{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{background:#e6dcff;border:3px solid #7a4fd6;border-radius:999px;padding:2px 12px;font-size:16px;color:#3b1f7a;display:inline-block}
-.gapin{display:inline-block;width:120px;border:3px solid #4a2fb0;border-radius:9px;background:#fff;
+.nw{white-space:nowrap}
+.gapin{display:inline-block;width:108px;border:3px solid #4a2fb0;border-radius:9px;background:#fff;
  font-family:"Trebuchet MS",Arial,sans-serif;font-size:17px;padding:1px 4px;margin:0 3px;text-align:center;direction:ltr}
 .gapin.ok{background:#b6f0c4;border-color:#0b7a28}
 .gapin.no{background:#ffc4c4;border-color:#c0001a}
@@ -165,8 +166,9 @@ function itemHTML(sec,it,idx){
   } else if(sec.type==='gap'){
     var parts=String(it.text).split(/___(\d+)___/); var html='';
     parts.forEach(function(p,k){ if(k%2===1){ var bi=parseInt(p,10)-1;
-        html+='<input class="gapin" data-q="'+id+'" data-b="'+bi+'" id="in-'+id+'-'+bi+'" autocomplete="off" spellcheck="false" placeholder="'+(bi+1)+'">'; }
+        html+='<span class="nw"><input class="gapin" data-q="'+id+'" data-b="'+bi+'" id="in-'+id+'-'+bi+'" autocomplete="off" spellcheck="false" placeholder="'+(bi+1)+'"></span>'; }
       else html+=esc(p); });
+    html=html.replace(/<\/span>([.,!?؛])/g,'$1</span>');
     it.ans.forEach(function(a,bi){ TOTAL++; ITEMS.push({qid:id+'-b'+bi,kind:'gap',label:label,no:n,bi:bi,parent:id}); });
     SECMAP[id]=it;
     h+='<div class="q" id="q-'+id+'"><div class="qh"><span class="qn">'+n+'</span><div class="qtext">';
